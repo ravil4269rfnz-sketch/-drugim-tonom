@@ -64,7 +64,8 @@ export default async function AdminPage({
             <div className="admin-story">{item.body}</div>
             {item.status !== "withdrawn" && <form action={updateEditorialStatus} className="admin-actions">
               <input type="hidden" name="submission_id" value={item.id} />
-              <label>Внутренняя заметка редакции (не видна автору)<input name="note" maxLength={1000} placeholder="Комментарий для журнала действий" /></label>\n              <label>Сообщение автору (необязательно)<input name="author_message" maxLength={2000} placeholder="Личный ответ автору обращения" /></label>
+              <label>Внутренняя заметка редакции (не видна автору)<input name="note" maxLength={1000} placeholder="Комментарий для журнала действий" /></label>
+              <label>Сообщение автору (необязательно)<input name="author_message" maxLength={2000} placeholder="Личный ответ автору обращения" /></label>
               <div className="admin-buttons">
                 {item.status !== "reviewing" && <button name="new_status" value="reviewing">Взять в работу</button>}
                 {item.status !== "approved" && <button name="new_status" value="approved" disabled={!item.submission_consents?.some((consent: { consent_type: string; granted: boolean }) => consent.consent_type === "text_publication" && consent.granted)}>Одобрить редакцией</button>}
