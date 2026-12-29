@@ -1,15 +1,42 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { PageFrame } from "../../components/site-shell";
 import { SignOutButton } from "../../components/sign-out-button";
 import { createClient } from "../../lib/supabase/server";
 
 export const metadata: Metadata = { title: "Личный кабинет — Другим тоном" };
 
+const statusLabels: Record<string,string> = {
+  pending: "Ожидает рассмотрения",
+  reviewing: "На рассмотрении",
+  approved: "Одобрено редакцией",
+  rejected: "Не принято к публикации",
+  withdrawn: "Отозвано автором"
+};
+
 export default async function ProfilePage() {
   const supabase = await createClient();
   if (!supabase) return <PageFrame><section className="page-hero"><p className="eyebrow">NEW COMMUNITY</p><h1>Личное<br /><em>пространство.</em></h1><p>Чтобы открыть кабинет, сначала подключите проект Supabase и настройте переменные окружения.</p></section></PageFrame>;
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  return <PageFrame><section className="page-hero"><p className="eyebrow">NEW COMMUNITY</p><h1>Твоё личное<br /><em>пространство.</em></h1><p>Вход выполнен для {user.email}. Здесь будут храниться твои обращения и настройки согласий.</p></section><section className="inner-section feature-panel"><p className="eyebrow">ТВОЙ АККАУНТ</p><h2>Добро пожаловать.</h2><p>Сейчас кабинет находится на первом этапе. Истории пока не принимаются, пока не завершены проверка безопасности и настройка модерации.</p><SignOutButton /></section></PageFrame>;
+
+  const { data: submissions, error } = await supabase
+    .from("submissions")
+    .select("id,title,category,status,created_at")
+    .eq("author_id", user.id)
+    .order("created_at", { ascending: false });
+
+  return <PageFrame>
+    <section className="page-hero"><p className="eyebrow">NEW COMMUNITY</p><h1>Твоё личное<br /><em>пространство.</em></h1><p>Вход выполнен для {user.email}. Здесь видны только твои обращения.</p></section>
+    <section className="inner-section">
+      <div className="feature-panel"><p className="eyebrow">ТВОЙ АККАУНТ</p><h2>Добро пожаловать.</h2><p>Публикация не происходит автоматически. Ты можешь отдельно разрешить редакции рассмотреть текст для возможной публикации.</p><Link className="primary" href="/voice/submit">ПЕРЕЙТИ К NEW VOICE ↗</Link><SignOutButton /></div>
+      <div className="submission-list"><p className="eyebrow">МОИ ОБРАЩЕНИЯ</p>
+        {error ? <p className="demo-note">Список появится после установки миграций базы данных Supabase.</p> :
+          !submissions?.length ? <p className="demo-note">Пока обращений нет. Приём историй откроется после завершения всех проверок.</p> :
+          submissions.map((item) => <article className="submission-item" key={item.id}><div><h3>{item.title}</h3><p>{new Date(item.created_at).toLocaleDateString("ru-RU")}</p></div><span>{statusLabels[item.status] ?? "Статус обновляется"}</span></article>)
+        }
+      </div>
+    </section>
+  </PageFrame>;
 }
