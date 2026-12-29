@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 const stories = [
   { tag: "ПРОЩЕНИЕ", title: "Слова, которые я не успел сказать", detail: "История о втором шансе", mark: "01" },
@@ -8,11 +8,12 @@ const stories = [
 const sections = [
   { code: "01", name: "NEW MEDIA", title: "Медиа", note: "Фильмы, интервью и авторские проекты", route: "/media" },
   { code: "02", name: "NEW STORIES", title: "Истории", note: "Признания, благодарность и прощение", route: "/stories" },
-  { code: "03", name: "NEW VOICE", title: "Голос", note: "Письма, аудиоистории и обращения", route: "/voice" },
-  { code: "04", name: "NEW COMMUNITY", title: "Сообщество", note: "Люди, общение и поддержка", route: "/community" },
-  { code: "05", name: "NEW EVENTS", title: "События", note: "Встречи и живые мероприятия", route: "/events" },
-  { code: "06", name: "NEW BUSINESS", title: "Партнёры и бизнес", note: "Сотрудничество и поддержка проекта", route: "/business" },
-  { code: "07", name: "NEW WORLD", title: "Мир", note: "Языки, страны и международные истории", route: "/world" }
+  { code: "03", name: "ПРОСТИ МЕНЯ", title: "Прости меня", note: "Слова раскаяния, прощения и новый шанс", route: "/forgive-me" },
+  { code: "04", name: "NEW VOICE", title: "Голос", note: "Письма, аудиоистории и обращения", route: "/voice" },
+  { code: "05", name: "NEW COMMUNITY", title: "Сообщество", note: "Люди, общение и поддержка", route: "/community" },
+  { code: "06", name: "NEW EVENTS", title: "События", note: "Встречи и живые мероприятия", route: "/events" },
+  { code: "07", name: "NEW BUSINESS", title: "Партнёры и бизнес", note: "Сотрудничество и поддержка проекта", route: "/business" },
+  { code: "08", name: "NEW WORLD", title: "Мир", note: "Языки, страны и международные истории", route: "/world" }
 ];
 function Action({ title, onPress }: { title: string; onPress: () => void }) {
   return <TouchableOpacity style={styles.action} onPress={onPress} activeOpacity={0.8}>
@@ -21,7 +22,7 @@ function Action({ title, onPress }: { title: string; onPress: () => void }) {
 }
 export default function HomeScreen() {
   return <ScrollView style={styles.page} contentContainerStyle={styles.content}>
-    <View style={styles.top}><Text style={styles.brand}>ДРУГИМ <Text style={styles.gold}>ТОНОМ</Text></Text><Text style={styles.edition}>A NEW BEGINNING · 001</Text></View>
+    <View style={styles.top}><Image source={require("../assets/logo-drugim-tonom.webp")} style={styles.logo} resizeMode="contain" /><Text style={styles.edition}>A NEW BEGINNING · 001</Text></View>
     <View style={styles.hero}>
       <Text style={styles.kicker}>ИНОГДА ОДИН РАЗГОВОР МЕНЯЕТ ВСЁ</Text>
       <Text style={styles.heading}>Скажи то,<Text style={styles.gold}> что важно.</Text></Text>
@@ -44,7 +45,7 @@ export default function HomeScreen() {
 }
 const styles = StyleSheet.create({
   page:{flex:1,backgroundColor:"#101010"},content:{padding:24,paddingTop:30,paddingBottom:54},
-  top:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",marginBottom:58},
+  top:{alignItems:"center",marginBottom:42},logo:{width:280,height:116,marginBottom:10},
   brand:{color:"#F4F0E8",fontSize:17,letterSpacing:2,fontWeight:"800"},gold:{color:"#C8A66A"},
   edition:{color:"#77716A",fontSize:8,letterSpacing:1.5},
   hero:{minHeight:370,justifyContent:"center",paddingBottom:34},
