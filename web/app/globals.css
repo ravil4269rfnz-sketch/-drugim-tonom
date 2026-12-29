@@ -24,7 +24,7 @@ h1 { font-size: clamp(64px, 9vw, 112px); line-height: .98; letter-spacing: -5px;
 .manifesto h2, .share h2 { font-size: clamp(40px, 6vw, 74px); line-height: 1.12; font-weight: 300; letter-spacing: -2px; margin: 26px 0; }
 .manifesto-copy { max-width: 570px; color: var(--muted); line-height: 1.9; font-size: 15px; }
 .stories { padding: 110px 7vw; }
-.section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 35px; }
+.section-heading { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 35px; }
 .section-heading h2 { font-size: 42px; font-weight: 300; margin: 12px 0 0; }
 .section-heading > span { color: #777168; font-size: 9px; letter-spacing: 1.5px; }
 .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
