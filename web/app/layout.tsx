@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Другим тоном — A new beginning",
-  description: "Международная платформа человеческих историй, признаний, благодарности и примирения."
+  description: "Другим тоном — международная платформа человеческих историй, признаний, благодарности и добровольного диалога."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
