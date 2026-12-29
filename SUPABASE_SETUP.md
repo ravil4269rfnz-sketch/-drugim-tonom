@@ -1,6 +1,6 @@
 # Supabase connection and safe launch checklist
 
-Supabase project created: `iahwmogdzusozbpuywqe` (`https://iahwmogdzusozbpuywqe.supabase.co`). The Supabase integration is connected and the database is active. Migrations 001–009 have been applied and verified. Deployment environment variables are not yet configured. Keep story intake disabled.
+Supabase project created: `iahwmogdzusozbpuywqe` (`https://iahwmogdzusozbpuywqe.supabase.co`). The Supabase integration is connected and the database is active. Migrations 001–010 have been applied and verified. Deployment environment variables are not yet configured. Keep story intake disabled.
 
 ## 1. Create the Supabase project
 1. Create a project in the Supabase dashboard and select a region appropriate for your users and legal requirements.
@@ -18,6 +18,7 @@ Open **SQL Editor** and run the files from this repository in this exact order:
 7. `supabase/migrations/202612290007_safety_reports_and_blocks.sql`
 8. `supabase/migrations/202612290008_in_app_notifications.sql`
 9. `supabase/migrations/202612290009_security_hardening_and_indexes.sql`
+10. `supabase/migrations/202612290010_unambiguous_editor_rpcs.sql`
 
 Run one migration at a time and stop if SQL Editor reports an error. Do not enable story intake or public publishing as part of setup.
 
@@ -45,9 +46,9 @@ For EAS builds, configure the same two variables in the EAS project environment 
 
 ## Current status
 - Supabase project connection: active; project status `ACTIVE_HEALTHY`.
-- Database migrations: 001–009 applied; migration history verified.
+- Database migrations: 001–010 applied; migration history verified.
 - All 10 public tables have RLS enabled; trigger-only privileged functions are not executable as client RPCs.
 - Story intake remains disabled in the database.
-- Vercel deployment: not confirmed.
+- Vercel deployment: not connected to this ChatGPT session; setup remains pending.
 - Android APK: not built.
 - Story intake: intentionally disabled.
