@@ -1,0 +1,49 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: EAS build profile
+        required: true
+        default: preview
+        type: choice
+        options:
+          - preview
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-apk:
+    name: Build Android APK with Expo EAS
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Check Expo configuration
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "Missing GitHub Actions secret EXPO_TOKEN. Create an Expo access token and add it in repository Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          node -e 'const c=require("./app.json").expo; if(!c.extra?.eas?.projectId){console.error("Missing expo.extra.eas.projectId. Run eas project:init once from the mobile/ directory while signed in to Expo, then commit the generated project ID.");process.exit(1)}'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build APK
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: npx eas-cli@latest build --platform android --profile ${{ inputs.profile }} --non-interactive
