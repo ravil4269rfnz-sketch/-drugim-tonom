@@ -7,7 +7,7 @@ export function SiteHeader() {
       <Link href="/stories">Истории</Link>
       <Link href="/media">Медиа</Link>
       <Link href="/about">О проекте</Link>
-      <Link className="nav-cta" href="/voice">Поделиться историей ↗</Link>
+      <Link href="/login">Войти</Link><Link className="nav-cta" href="/voice">Поделиться историей ↗</Link>
     </nav>
   </header>;
 }
