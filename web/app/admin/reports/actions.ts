@@ -1,0 +1,24 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { createClient } from "../../../lib/supabase/server";
+
+export async function updateReportStatus(formData: FormData) {
+  const supabase = await createClient();
+  if (!supabase) redirect("/admin/reports?error=not-configured");
+  const {data:{user}} = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  if (!["editor","admin"].includes(String(user.app_metadata?.role ?? ""))) redirect("/?error=forbidden");
+
+  const reportId = String(formData.get("report_id") ?? "");
+  const status = String(formData.get("new_status") ?? "");
+  const note = String(formData.get("note") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(reportId) || !["reviewing","resolved","dismissed"].includes(status)) redirect("/admin/reports?error=invalid");
+  const {error} = await supabase.rpc("editor_update_report_status", {
+    p_report_id: reportId, p_new_status: status, p_note: note
+  });
+  if (error) redirect("/admin/reports?error=update-failed");
+  revalidatePath("/admin/reports");
+  redirect("/admin/reports?updated=1");
+}
