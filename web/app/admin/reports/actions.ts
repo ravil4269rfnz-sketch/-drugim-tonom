@@ -16,7 +16,12 @@ export async function updateReportStatus(formData: FormData) {
   const note = String(formData.get("note") ?? "");
   const reporterMessage = String(formData.get("reporter_message") ?? "").trim().slice(0,2000);
   if (!/^[0-9a-f-]{36}$/i.test(reportId) || !["reviewing","resolved","dismissed"].includes(status)) redirect("/admin/reports?error=invalid");
-  const {error} = await supabase.rpc("editor_update_report_status_with_message", {
+  // Keep the verified RPC argument contract explicit while avoiding the generated void-RPC overload issue.
+  const editorialRpc = supabase.rpc.bind(supabase) as unknown as (
+    name: string,
+    args: Record<string, string>
+  ) => Promise<{ error: { message: string } | null }>;
+  const {error} = await editorialRpc("editor_update_report_status_with_message", {
     p_report_id: reportId, p_new_status: status, p_note: note, p_reporter_message: reporterMessage
   });
   if (error) redirect("/admin/reports?error=update-failed");
