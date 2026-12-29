@@ -7,7 +7,9 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router"
+    ],
     "android": {
       "package": "com.drugimtonom.app",
       "adaptiveIcon": {
@@ -17,6 +19,7 @@
     "ios": {
       "bundleIdentifier": "com.drugimtonom.app",
       "supportsTablet": true
-    }
+    },
+    "owner": "pinguin7"
   }
 }
