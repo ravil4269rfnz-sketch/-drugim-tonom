@@ -137,3 +137,11 @@ footer { padding: 35px 7vw; display: flex; align-items: center; justify-content:
 .admin-buttons button:hover { border-color: var(--gold); color: var(--gold); }
 .admin-warning { color: #e4a29a; border: 1px solid #6d3832; padding: 14px; }
 @media (max-width: 600px) { .admin-item { padding: 18px; } .admin-buttons { display: grid; } .admin-buttons button { width: 100%; } }
+
+.admin-consent { color: var(--gold); font-size: 12px; line-height: 1.6; }
+.admin-buttons button:disabled { opacity: .35; cursor: not-allowed; }
+.admin-audit { max-width: 1000px; margin: 65px auto 0; }
+.admin-audit article { border-bottom: 1px solid var(--line); padding: 15px 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.admin-audit article p { margin: 4px 0; }
+.admin-audit article strong { color: var(--text); font-weight: 500; }
+.admin-audit article span { color: #82796b; }
