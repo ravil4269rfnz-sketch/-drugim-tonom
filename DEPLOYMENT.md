@@ -32,15 +32,15 @@ npx eas-cli@latest login
 npx eas-cli@latest project:init
 ```
 
-Команда `project:init` связывает приложение с Expo-проектом и записывает `expo.extra.eas.projectId` в `mobile/app.json`. Сохраните получившееся изменение в GitHub. Не подставляйте случайный project ID.
+Команда `project:init` (алиас `init`) связывает приложение с Expo-проектом и записывает `expo.extra.eas.projectId` в `mobile/app.json`. Сохраните получившееся изменение в GitHub. Не подставляйте случайный project ID.
 
-Затем создайте Expo access token в настройках аккаунта Expo и добавьте его в GitHub: **Repository → Settings → Secrets and variables → Actions → New repository secret**. Имя секрета: `EXPO_TOKEN`. Токен нельзя публиковать в чате или исходном коде.
-
-В том же разделе GitHub добавьте две Repository variables (не secrets):
+Затем в Expo Dashboard откройте настройки проекта → **Environment variables** и добавьте для окружения `preview`:
 - `EXPO_PUBLIC_SUPABASE_URL` = `https://iahwmogdzusozbpuywqe.supabase.co`
 - `EXPO_PUBLIC_SUPABASE_ANON_KEY` = публичный publishable/anon key Supabase
 
-После этого откройте GitHub → **Actions → Android APK → Run workflow**. Workflow `.github/workflows/android-apk.yml` соберёт APK через EAS с профилем `preview`. Ссылка на готовую сборку появится в выводе шага EAS; APK можно скачать со страницы сборки Expo.
+Создайте Expo access token в настройках аккаунта Expo и добавьте его в GitHub: **Repository → Settings → Secrets and variables → Actions → New repository secret**. Имя секрета: `EXPO_TOKEN`. Токен нельзя публиковать в чате или исходном коде.
+
+Перед запуском GitHub Actions необходимо хотя бы один раз выполнить интерактивную сборку из каталога `mobile/` командой `npx eas-cli@latest build --platform android --profile preview`. Она завершает первоначальную настройку проекта и Android signing credentials; следуйте запросам CLI. После успешной первой сборки откройте GitHub → **Actions → Android APK → Run workflow**. Workflow `.github/workflows/android-apk.yml` соберёт APK через EAS с профилем `preview`. Ссылка на готовую сборку появится в выводе шага EAS; APK можно скачать со страницы сборки Expo.
 
 Профиль `preview` уже настроен на внутреннее распространение APK. Production-сборка и публикация в Google Play — отдельный этап.
 
