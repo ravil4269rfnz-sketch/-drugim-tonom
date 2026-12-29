@@ -45,3 +45,6 @@ npm run dev
 Эти публичные клиентские значения предназначены для браузера; безопасность обеспечивается RLS. Никогда не добавляйте service-role key в переменные с префиксом `NEXT_PUBLIC_`, мобильное приложение или Git.
 
 Реализованы страницы входа и регистрации через Supabase Auth. Для работы необходимо создать проект Supabase, применить SQL migration, настроить URL сайта и redirect URL `/auth/callback`, а также задать переменные окружения в Vercel. Без этих шагов формы не подключатся к действующей базе.
+
+
+Build verification: GitHub Actions checks the production Next.js build on changes under `web/`. Fix all reported TypeScript/build errors before deployment.
