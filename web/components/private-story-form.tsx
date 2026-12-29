@@ -64,7 +64,7 @@ export function PrivateStoryForm() {
       </label>
       <label>Заголовок<input maxLength={180} value={title} onChange={e=>setTitle(e.target.value)} required /></label>
       <label>Текст истории<textarea rows={8} maxLength={20000} value={body} onChange={e=>setBody(e.target.value)} required /></label>
-      <label className="consent-row"><input type="checkbox" checked={processing} onChange={e=>setProcessing(e.target.checked)} />Я понимаю, что текст будет передан платформе для рассмотрения, и даю согласие на обработку данных согласно действующей политике конфиденциальности.</label>
+      <label className="consent-row"><input type="checkbox" checked={processing} onChange={e=>setProcessing(e.target.checked)} /><span>После открытия приёма я подтвержу передачу текста оператору для закрытого рассмотрения и ознакомлюсь с утверждённой <Link href="/privacy">Политикой конфиденциальности</Link>. Сейчас эта форма не принимает обращения.</span></label>
       <label className="consent-row"><input type="checkbox" checked={publication} onChange={e=>setPublication(e.target.checked)} />Я отдельно разрешаю редакции рассмотреть возможность публикации текста. Я понимаю, что это не гарантирует публикацию.</label>
       <button type="submit" disabled={!INTAKE_ENABLED||!signedIn||busy}>{busy?"ОТПРАВКА…":"ОТПРАВИТЬ В ЗАКРЫТУЮ РЕДАКЦИЮ"}</button>
     </form>
