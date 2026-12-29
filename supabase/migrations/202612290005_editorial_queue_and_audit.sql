@@ -69,6 +69,16 @@ begin
     raise exception 'Withdrawn submissions cannot be reviewed';
   end if;
 
+  if p_new_status = 'approved' and not exists (
+    select 1
+    from public.submission_consents c
+    where c.submission_id = p_submission_id
+      and c.consent_type = 'text_publication'
+      and c.granted = true
+  ) then
+    raise exception 'Publication consent is required before editorial approval';
+  end if;
+
   update public.submissions
   set status = p_new_status, updated_at = now()
   where id = p_submission_id;
