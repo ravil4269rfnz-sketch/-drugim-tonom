@@ -1,5 +1,18 @@
 -- Private story submission RPC. Apply after migrations 001 and 002.
 -- Inserts the story and its separate consent records in one database transaction.
+-- Intake is hard-disabled by default and can only be enabled by a trusted database operator.
+
+create table if not exists public.platform_settings (
+  setting_key text primary key,
+  enabled boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+
+insert into public.platform_settings (setting_key, enabled)
+values ('story_intake_enabled', false)
+on conflict (setting_key) do nothing;
+
+alter table public.platform_settings enable row level security;
 
 create or replace function public.submit_private_story(
   p_category text,
@@ -16,7 +29,15 @@ as $$
 declare
   v_user_id uuid := auth.uid();
   v_submission_id uuid;
+  v_intake_enabled boolean := false;
 begin
+  select enabled into v_intake_enabled
+  from public.platform_settings
+  where setting_key = 'story_intake_enabled';
+
+  if coalesce(v_intake_enabled, false) is not true then
+    raise exception 'Story intake is currently closed';
+  end if;
   if v_user_id is null then
     raise exception 'Authentication required';
   end if;
