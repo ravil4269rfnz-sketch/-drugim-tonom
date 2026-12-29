@@ -11,6 +11,7 @@ Apply these migrations in order in the Supabase SQL editor or through a reviewed
 7. `202612290007_safety_reports_and_blocks.sql` — private safety reports, account blocks, editor status workflow and audit trail.
 8. `202612290008_in_app_notifications.sql` — private notification inbox, read/unread controls, automatic updates for submissions and reports, and separate public-facing editorial replies.
 9. `202612290009_security_hardening_and_indexes.sql` — revokes direct RPC access to trigger-only privileged functions, adds foreign-key indexes, and optimizes owner-scoped RLS policies.
+10. `202612290010_unambiguous_editor_rpcs.sql` — adds uniquely named editorial RPCs for typed application calls, avoiding overloaded-function ambiguity.
 
 Do not apply to production until privacy, retention and moderation procedures have been reviewed. Public story reads and anonymous submissions are intentionally absent.
 
