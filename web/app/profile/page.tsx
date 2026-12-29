@@ -32,6 +32,7 @@ export default async function ProfilePage({
     .select("id,title,category,status,created_at")
     .eq("author_id", user.id)
     .order("created_at", { ascending: false });
+  const submissionRows = (submissions ?? []) as unknown as Array<{ id: string; title: string; category: string; status: string; created_at: string }>;
 
   const { count: unreadNotifications } = await supabase.from("notifications").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).is("read_at", null);
 
@@ -50,8 +51,8 @@ export default async function ProfilePage({
       <div className="submission-list"><p className="eyebrow">МОИ ОБРАЩЕНИЯ</p>
         {message && <p className="demo-note" role="status">{message}</p>}
         {error ? <p className="demo-note">Список появится после установки миграций базы данных Supabase.</p> :
-          !submissions?.length ? <p className="demo-note">Пока обращений нет. Приём историй откроется после завершения всех проверок.</p> :
-          submissions.map((item) => <article className="submission-item" key={item.id}>
+          !submissionRows.length ? <p className="demo-note">Пока обращений нет. Приём историй откроется после завершения всех проверок.</p> :
+          submissionRows.map((item) => <article className="submission-item" key={item.id}>
             <div><h3>{item.title}</h3><p>{new Date(item.created_at).toLocaleDateString("ru-RU")}</p></div>
             <span>{statusLabels[item.status] ?? "Статус обновляется"}</span>
             {item.status !== "withdrawn" && <WithdrawSubmissionButton submissionId={item.id} />}
