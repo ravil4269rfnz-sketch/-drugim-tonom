@@ -16,7 +16,7 @@ export function SiteFooter() {
   return <footer className="site-footer">
     <Link className="wordmark" href="/">ДРУГИМ <span>ТОНОМ</span></Link>
     <p>A NEW BEGINNING. A NEW VOICE.</p>
-    <div><Link href="/privacy">Конфиденциальность</Link><Link href="/terms">Правила платформы</Link></div>
+    <div><Link href="/privacy">Конфиденциальность</Link><Link href="/terms">Правила платформы</Link><Link href="/consent">Согласие</Link></div>
     <p>© {new Date().getFullYear()} ДРУГИМ ТОНОМ</p>
   </footer>;
 }
