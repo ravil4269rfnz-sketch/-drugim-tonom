@@ -33,7 +33,7 @@ export default async function ProfilePage({
     .eq("author_id", user.id)
     .order("created_at", { ascending: false });
 
-  const message = params.withdrawn
+  const { count: unreadNotifications } = await supabase.from("notifications").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).is("read_at", null);\n\n  const message = params.withdrawn
     ? "Обращение отозвано. Редакция больше не должна продолжать его рассмотрение."
     : params.error === "withdraw-failed"
       ? "Не удалось отозвать обращение. Возможно, оно уже отозвано или база ещё не обновлена."
@@ -44,7 +44,7 @@ export default async function ProfilePage({
   return <PageFrame>
     <section className="page-hero"><p className="eyebrow">NEW COMMUNITY</p><h1>Твоё личное<br /><em>пространство.</em></h1><p>Вход выполнен для {user.email}. Здесь видны только твои обращения.</p></section>
     <section className="inner-section">
-      <div className="feature-panel"><p className="eyebrow">ТВОЙ АККАУНТ</p><h2>Добро пожаловать.</h2><p>Публикация не происходит автоматически. Ты можешь отдельно разрешить редакции рассмотреть текст для возможной публикации.</p><Link className="primary" href="/voice/submit">ПЕРЕЙТИ К NEW VOICE ↗</Link><SignOutButton /></div>
+      <div className="feature-panel"><p className="eyebrow">ТВОЙ АККАУНТ</p><p><Link className="primary" href="/notifications">УВЕДОМЛЕНИЯ · {unreadNotifications ?? 0} НОВЫХ ↗</Link></p><h2>Добро пожаловать.</h2><p>Публикация не происходит автоматически. Ты можешь отдельно разрешить редакции рассмотреть текст для возможной публикации.</p><Link className="primary" href="/voice/submit">ПЕРЕЙТИ К NEW VOICE ↗</Link><SignOutButton /></div>
       <div className="submission-list"><p className="eyebrow">МОИ ОБРАЩЕНИЯ</p>
         {message && <p className="demo-note" role="status">{message}</p>}
         {error ? <p className="demo-note">Список появится после установки миграций базы данных Supabase.</p> :
