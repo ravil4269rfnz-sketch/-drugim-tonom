@@ -41,8 +41,21 @@ jobs:
             echo "::error::Missing GitHub Actions secret EXPO_TOKEN. Add your Expo access token in repository Settings > Secrets and variables > Actions."
             exit 1
           fi
-      - name: Install dependencies
-        run: npm install
+      - name: Install and align Expo dependencies
+        run: |
+          npm install
+          npx expo install --fix
+          npm install
+          npx expo install --check
+      - name: Save dependency lockfile and compatible versions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Align Expo dependencies and add npm lockfile"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Link app to Expo account and create project ID
         run: npx eas-cli@latest init --account pinguin7 --json --non-interactive
       - name: Save Expo project ID to GitHub
