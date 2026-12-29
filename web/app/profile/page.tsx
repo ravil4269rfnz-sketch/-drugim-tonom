@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { PageFrame } from "../../components/site-shell";
 import { SignOutButton } from "../../components/sign-out-button";
-import { withdrawOwnSubmission } from "./actions";
+import { WithdrawSubmissionButton } from "../../components/withdraw-submission-button";
 import { createClient } from "../../lib/supabase/server";
 
 export const metadata: Metadata = { title: "Личный кабинет — Другим тоном" };
@@ -52,10 +52,7 @@ export default async function ProfilePage({
           submissions.map((item) => <article className="submission-item" key={item.id}>
             <div><h3>{item.title}</h3><p>{new Date(item.created_at).toLocaleDateString("ru-RU")}</p></div>
             <span>{statusLabels[item.status] ?? "Статус обновляется"}</span>
-            {item.status !== "withdrawn" && <form action={withdrawOwnSubmission}>
-              <input type="hidden" name="submission_id" value={item.id} />
-              <button className="secondary" type="submit">Отозвать обращение</button>
-            </form>}
+            {item.status !== "withdrawn" && <WithdrawSubmissionButton submissionId={item.id} />}
           </article>)
         }
       </div>
