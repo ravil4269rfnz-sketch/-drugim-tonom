@@ -22,7 +22,7 @@ export async function updateEditorialStatus(formData: FormData) {
 
   const submissionId = String(formData.get("submission_id") ?? "");
   const nextStatus = String(formData.get("new_status") ?? "");
-  const note = String(formData.get("note") ?? "");
+  const note = String(formData.get("note") ?? "");\n  const authorMessage = String(formData.get("author_message") ?? "").trim().slice(0,2000);
   if (!/^[0-9a-f-]{36}$/i.test(submissionId)) redirect("/admin?error=invalid-id");
   if (!["reviewing", "approved", "rejected"].includes(nextStatus)) redirect("/admin?error=invalid-status");
 
@@ -33,6 +33,6 @@ export async function updateEditorialStatus(formData: FormData) {
   });
   if (error) redirect("/admin?error=update-failed");
   revalidatePath("/admin");
-  revalidatePath("/profile");
+  revalidatePath("/profile");\n  revalidatePath("/notifications");
   redirect("/admin?updated=1");
 }
