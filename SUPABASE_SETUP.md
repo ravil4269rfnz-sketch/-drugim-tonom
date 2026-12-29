@@ -1,6 +1,6 @@
 # Supabase connection and safe launch checklist
 
-Supabase project created: `iahwmogdzusozbpuywqe` (`https://iahwmogdzusozbpuywqe.supabase.co`). The public client key has been received, but deployment environment variables are not yet configured. The database migrations are source files only; they have not been applied. Keep story intake disabled.
+Supabase project created: `iahwmogdzusozbpuywqe` (`https://iahwmogdzusozbpuywqe.supabase.co`). The Supabase integration is connected and the database is active. Migrations 001–009 have been applied and verified. Deployment environment variables are not yet configured. Keep story intake disabled.
 
 ## 1. Create the Supabase project
 1. Create a project in the Supabase dashboard and select a region appropriate for your users and legal requirements.
@@ -17,6 +17,7 @@ Open **SQL Editor** and run the files from this repository in this exact order:
 6. `supabase/migrations/202612290006_author_withdrawal.sql`
 7. `supabase/migrations/202612290007_safety_reports_and_blocks.sql`
 8. `supabase/migrations/202612290008_in_app_notifications.sql`
+9. `supabase/migrations/202612290009_security_hardening_and_indexes.sql`
 
 Run one migration at a time and stop if SQL Editor reports an error. Do not enable story intake or public publishing as part of setup.
 
@@ -43,9 +44,10 @@ For EAS builds, configure the same two variables in the EAS project environment 
 - Keep submissions closed until those checks are complete. Editorial approval is not publication.
 
 ## Current status
-- Web and mobile TypeScript/production build checks pass in GitHub Actions.
-- Supabase project connection: not configured.
-- Database migrations: not applied to a live project.
+- Supabase project connection: active; project status `ACTIVE_HEALTHY`.
+- Database migrations: 001–009 applied; migration history verified.
+- All 10 public tables have RLS enabled; trigger-only privileged functions are not executable as client RPCs.
+- Story intake remains disabled in the database.
 - Vercel deployment: not confirmed.
 - Android APK: not built.
 - Story intake: intentionally disabled.
