@@ -95,7 +95,7 @@ jobs:
           image.save(path, format="PNG", optimize=True)
           with open(path, "rb") as file:
               data = file.read()
-          assert data[:8] == b"\\x89PNG\\r\\n\\x1a\\n", "Invalid PNG signature"
+          assert data[:8] == bytes.fromhex("89504e470d0a1a0a"), "Invalid PNG signature"
           assert zlib.crc32(data[12:29]) & 0xffffffff == struct.unpack(">I", data[29:33])[0], "PNG IHDR CRC mismatch"
           check = Image.open(path)
           check.verify()
