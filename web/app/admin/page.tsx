@@ -16,6 +16,7 @@ type SubmissionRecord = {
   author_id: string;
 };
 type ConsentRecord = { submission_id: string; consent_type: string; granted: boolean };
+type SubmissionAuditRecord = { id: string; submission_id: string; old_status: string; new_status: string; note: string | null; created_at: string };
 
 const labels: Record<string, string> = {
   pending: "Ожидает рассмотрения",
@@ -70,6 +71,7 @@ export default async function AdminPage({
     .select("id,submission_id,old_status,new_status,note,created_at")
     .order("created_at", { ascending: false })
     .limit(100);
+  const auditRows = (auditEntries ?? []) as unknown as SubmissionAuditRecord[];
 
   return <PageFrame>
     <section className="page-hero"><p className="eyebrow">NEW ADMIN · ЗАКРЫТЫЙ ДОСТУП</p><h1>Редакционная<br /><em>панель.</em></h1><p>Закрытая очередь обращений. Решения фиксируются в журнале. Одобрение редакцией само по себе не публикует историю.</p></section>
@@ -97,8 +99,8 @@ export default async function AdminPage({
           </article>)}
         </div>
       }
-      {!!auditEntries?.length && <div className="admin-audit"><p className="eyebrow">ЖУРНАЛ ДЕЙСТВИЙ · ПОСЛЕДНИЕ 100</p>
-        {auditEntries.map((entry) => <article key={entry.id}><p><strong>{labels[entry.old_status] ?? entry.old_status}</strong> → <strong>{labels[entry.new_status] ?? entry.new_status}</strong></p><span>{new Date(entry.created_at).toLocaleString("ru-RU")}</span>{entry.note && <p>{entry.note}</p>}</article>)}
+      {!!auditRows.length && <div className="admin-audit"><p className="eyebrow">ЖУРНАЛ ДЕЙСТВИЙ · ПОСЛЕДНИЕ 100</p>
+        {auditRows.map((entry) => <article key={entry.id}><p><strong>{labels[entry.old_status] ?? entry.old_status}</strong> → <strong>{labels[entry.new_status] ?? entry.new_status}</strong></p><span>{new Date(entry.created_at).toLocaleString("ru-RU")}</span>{entry.note && <p>{entry.note}</p>}</article>)}
       </div>}
     </section>
   </PageFrame>;
