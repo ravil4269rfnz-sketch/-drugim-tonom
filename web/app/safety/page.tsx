@@ -24,6 +24,7 @@ export default async function SafetyPage({searchParams}:{searchParams:Promise<Re
   if (!user) redirect("/login");
 
   const {data:blocks} = await supabase.from("user_blocks").select("blocked_user_id,created_at").eq("blocker_id",user.id).order("created_at",{ascending:false});
+  const blockRows = (blocks ?? []) as unknown as Array<{blocked_user_id:string;created_at:string}>;
   const messages:Record<string,string> = {
     reported:"Жалоба передана в закрытую очередь. Спасибо, что сообщили.",
     blocked:"Аккаунт заблокирован.",
@@ -51,7 +52,7 @@ export default async function SafetyPage({searchParams}:{searchParams:Promise<Re
       </div>
       <div className="feature-panel safety-panel"><p className="eyebrow">ЛИЧНЫЕ ГРАНИЦЫ</p><h2>Заблокированные аккаунты</h2><p>Блокировка действует на уровне аккаунта. Пока в платформе не включены личные сообщения и публичные профили, она служит заделом для будущих функций взаимодействия.</p>
         <form action={blockAccount} className="auth-form"><label>ID аккаунта<input name="account_id" required maxLength={36} placeholder="UUID аккаунта" /></label><button type="submit">ЗАБЛОКИРОВАТЬ</button></form>
-        {!blocks?.length ? <p className="demo-note">Список блокировок пуст.</p> : <div className="blocked-list">{blocks.map((item)=><article key={item.blocked_user_id}><span>{item.blocked_user_id}</span><form action={unblockAccount}><input type="hidden" name="account_id" value={item.blocked_user_id}/><button className="profile-action" type="submit">Разблокировать</button></form></article>)}</div>}
+        {!blockRows.length ? <p className="demo-note">Список блокировок пуст.</p> : <div className="blocked-list">{blockRows.map((item)=><article key={item.blocked_user_id}><span>{item.blocked_user_id}</span><form action={unblockAccount}><input type="hidden" name="account_id" value={item.blocked_user_id}/><button className="profile-action" type="submit">Разблокировать</button></form></article>)}</div>}
       </div>
       <p className="demo-note">Если кому-либо угрожает непосредственная опасность, не жди ответа платформы — обратись в местные экстренные службы.</p>
     </section>
