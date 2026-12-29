@@ -13,12 +13,14 @@
     "android": {
       "package": "com.drugimtonom.app",
       "adaptiveIcon": {
-        "backgroundColor": "#101010"
+        "backgroundColor": "#080808",
+        "foregroundImage": "./assets/app-icon.png"
       }
     },
     "ios": {
       "bundleIdentifier": "com.drugimtonom.app",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "icon": "./assets/app-icon.png"
     },
     "owner": "pinguin7",
     "extra": {
@@ -26,6 +28,7 @@
       "eas": {
         "projectId": "48646215-ed8e-47a8-bf69-c35c38fa0934"
       }
-    }
+    },
+    "icon": "./assets/app-icon.png"
   }
 }
