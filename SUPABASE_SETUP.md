@@ -1,6 +1,6 @@
 # Supabase connection and safe launch checklist
 
-This project is not connected to a live Supabase project yet. The database migrations are source files only; they have not been applied. Keep story intake disabled.
+Supabase project created: `iahwmogdzusozbpuywqe` (`https://iahwmogdzusozbpuywqe.supabase.co`). The public client key has been received, but deployment environment variables are not yet configured. The database migrations are source files only; they have not been applied. Keep story intake disabled.
 
 ## 1. Create the Supabase project
 1. Create a project in the Supabase dashboard and select a region appropriate for your users and legal requirements.
