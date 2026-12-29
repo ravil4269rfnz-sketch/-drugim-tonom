@@ -29,6 +29,11 @@ create policy "editorial team can read submissions"
   on public.submissions for select to authenticated
   using (public.is_editor_or_admin());
 
+drop policy if exists "editorial team can read submission consents" on public.submission_consents;
+create policy "editorial team can read submission consents"
+  on public.submission_consents for select to authenticated
+  using (public.is_editor_or_admin());
+
 drop policy if exists "editorial team can read status audit" on public.submission_status_audit;
 create policy "editorial team can read status audit"
   on public.submission_status_audit for select to authenticated
