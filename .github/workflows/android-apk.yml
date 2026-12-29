@@ -13,6 +13,8 @@ on:
   push:
     paths:
       - "mobile/app.json"
+      - "mobile/package.json"
+      - "mobile/package-lock.json"
       - ".github/workflows/android-apk.yml"
 
 permissions:
