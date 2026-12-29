@@ -35,7 +35,16 @@ npx eas-cli@latest build:configure
 npx eas-cli@latest build --platform android --profile preview
 ```
 
-Профиль `preview` уже настроен на внутреннюю сборку APK. После `build:configure` Expo добавит project ID в app config; этот ID должен быть сохранён в репозитории. Для автоматизации CI можно отдельно настроить `EXPO_TOKEN` в GitHub Actions.
+Профиль `preview` уже настроен на внутреннюю сборку APK. Сначала один раз войдите в Expo и свяжите приложение с вашим Expo-проектом из каталога `mobile/`:
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest project:init
+```
+
+Команда добавит `expo.extra.eas.projectId` в `mobile/app.json`. Сохраните это изменение в GitHub. Затем создайте Expo access token в настройках аккаунта Expo и добавьте его в GitHub: **Repository → Settings → Secrets and variables → Actions → New repository secret**, имя секрета — `EXPO_TOKEN`. Не публикуйте токен в чате или исходном коде.
+
+После этих двух действий можно открыть вкладку **Actions → Android APK → Run workflow**. Новый workflow `.github/workflows/android-apk.yml` соберёт APK через EAS и покажет ссылку на артефакт сборки в логе GitHub Actions. В workflow настроен только профиль `preview`.
 
 Переменные мобильного приложения:
 - `EXPO_PUBLIC_SUPABASE_URL=https://iahwmogdzusozbpuywqe.supabase.co`
