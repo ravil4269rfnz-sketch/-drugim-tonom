@@ -34,7 +34,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Check Expo token
         run: |
           if [ -z "$EXPO_TOKEN" ]; then
@@ -56,4 +56,4 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - name: Build APK
-        run: npx eas-cli@latest build --platform android --profile "$BUILD_PROFILE" --non-interactive
+        run: npx eas-cli@latest build --platform android --profile "$BUILD_PROFILE" --clear-cache --non-interactive
