@@ -22,17 +22,20 @@ export async function updateEditorialStatus(formData: FormData) {
 
   const submissionId = String(formData.get("submission_id") ?? "");
   const nextStatus = String(formData.get("new_status") ?? "");
-  const note = String(formData.get("note") ?? "");\n  const authorMessage = String(formData.get("author_message") ?? "").trim().slice(0,2000);
+  const note = String(formData.get("note") ?? "");
+  const authorMessage = String(formData.get("author_message") ?? "").trim().slice(0,2000);
   if (!/^[0-9a-f-]{36}$/i.test(submissionId)) redirect("/admin?error=invalid-id");
   if (!["reviewing", "approved", "rejected"].includes(nextStatus)) redirect("/admin?error=invalid-status");
 
   const { error } = await context.supabase.rpc("editor_update_submission_status", {
     p_submission_id: submissionId,
     p_new_status: nextStatus,
-    p_note: note
+    p_note: note,
+    p_author_message: authorMessage
   });
   if (error) redirect("/admin?error=update-failed");
   revalidatePath("/admin");
-  revalidatePath("/profile");\n  revalidatePath("/notifications");
+  revalidatePath("/profile");
+  revalidatePath("/notifications");
   redirect("/admin?updated=1");
 }
