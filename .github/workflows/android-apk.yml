@@ -10,17 +10,24 @@ on:
         type: choice
         options:
           - preview
+  push:
+    paths:
+      - "mobile/app.json"
+      - ".github/workflows/android-apk.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android-apk:
-    name: Build Android APK with Expo EAS
+    name: Link Expo project and build Android APK
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      BUILD_PROFILE: ${{ github.event.inputs.profile || 'preview' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,18 +35,25 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check Expo configuration
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      - name: Check Expo token
         run: |
           if [ -z "$EXPO_TOKEN" ]; then
-            echo "Missing GitHub Actions secret EXPO_TOKEN. Create an Expo access token and add it in repository Settings > Secrets and variables > Actions."
+            echo "::error::Missing GitHub Actions secret EXPO_TOKEN. Add your Expo access token in repository Settings > Secrets and variables > Actions."
             exit 1
           fi
-          node -e 'const c=require("./app.json").expo; if(!c.extra?.eas?.projectId){console.error("Missing expo.extra.eas.projectId. Run eas project:init once from the mobile/ directory while signed in to Expo, then commit the generated project ID.");process.exit(1)}'
       - name: Install dependencies
         run: npm install
+      - name: Link app to Expo account and create project ID
+        run: npx eas-cli@latest init --account pinguin7 --json --non-interactive
+      - name: Save Expo project ID to GitHub
+        run: |
+          node -e 'const c=require("./app.json").expo; if(!c.extra?.eas?.projectId){console.error("EAS did not return a project ID");process.exit(1)}'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Link mobile app to Expo project"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Build APK
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: npx eas-cli@latest build --platform android --profile ${{ inputs.profile }} --non-interactive
+        run: npx eas-cli@latest build --platform android --profile "$BUILD_PROFILE" --non-interactive
