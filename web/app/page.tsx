@@ -9,7 +9,7 @@ export default function Home() {
     <main>
       <header className="topbar">
         <a className="wordmark" href="/">ДРУГИМ <span>ТОНОМ</span></a>
-        <nav><a href="#stories">Истории</a><a href="#about">О проекте</a><a className="nav-cta" href="#share">Рассказать историю ↗</a></nav>
+        <nav><a href="/stories">Истории</a><a href="/media">Медиа</a><a href="/about">О проекте</a><a className="nav-cta" href="/voice">Рассказать историю ↗</a></nav>
       </header>
 
       <section className="hero">
@@ -45,7 +45,7 @@ export default function Home() {
         <small>Демонстрационный адрес — заменим на официальный до публикации.</small>
       </section>
 
-      <footer><a className="wordmark" href="/">ДРУГИМ <span>ТОНОМ</span></a><p>A NEW BEGINNING. A NEW VOICE.</p><p>© {new Date().getFullYear()} ДРУГИМ ТОНОМ</p></footer>
+      <footer className="site-footer"><a className="wordmark" href="/">ДРУГИМ <span>ТОНОМ</span></a><p>A NEW BEGINNING. A NEW VOICE.</p><div><a href="/privacy">Конфиденциальность</a><a href="/terms">Правила платформы</a></div><p>© {new Date().getFullYear()} ДРУГИМ ТОНОМ</p></footer>
     </main>
   );
 }
