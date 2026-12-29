@@ -27,7 +27,7 @@ export async function updateEditorialStatus(formData: FormData) {
   if (!/^[0-9a-f-]{36}$/i.test(submissionId)) redirect("/admin?error=invalid-id");
   if (!["reviewing", "approved", "rejected"].includes(nextStatus)) redirect("/admin?error=invalid-status");
 
-  const { error } = await context.supabase.rpc("editor_update_submission_status", {
+  const { error } = await context.supabase.rpc("editor_update_submission_status_with_message", {
     p_submission_id: submissionId,
     p_new_status: nextStatus,
     p_note: note,
