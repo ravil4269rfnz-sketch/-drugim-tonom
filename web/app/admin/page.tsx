@@ -37,11 +37,20 @@ export default async function AdminPage({
   if (!context) return <PageFrame><section className="page-hero"><p className="eyebrow">NEW ADMIN</p><h1>Редакционная<br /><em>панель.</em></h1><p>Подключите Supabase, примените миграции и назначьте редакторскую роль через защищённые app_metadata.</p></section></PageFrame>;
   if (context.forbidden) return <PageFrame><section className="page-hero"><p className="eyebrow">ДОСТУП ОГРАНИЧЕН</p><h1>Только для<br /><em>редакции.</em></h1><p>У этой учётной записи нет редакторских прав. Роль нельзя назначить из пользовательского интерфейса.</p></section></PageFrame>;
 
-  const { data: submissions, error } = await context.supabase
-    .from("submissions")
-    .select("id,title,category,body,status,created_at,author_id,submission_consents(consent_type,granted)")
-    .order("created_at", { ascending: false })
-    .limit(100);
+  const [{ data: submissions, error }, { data: consentRecords }] = await Promise.all([
+    context.supabase
+      .from("submissions")
+      .select("id,title,category,body,status,created_at,author_id")
+      .order("created_at", { ascending: false })
+      .limit(100),
+    context.supabase
+      .from("submission_consents")
+      .select("submission_id,consent_type,granted")
+  ]);
+  const submissionsWithConsents = (submissions ?? []).map((item) => ({
+    ...item,
+    submission_consents: (consentRecords ?? []).filter((consent) => consent.submission_id === item.id)
+  }));
 
   const { data: auditEntries } = await context.supabase
     .from("submission_status_audit")
@@ -55,10 +64,10 @@ export default async function AdminPage({
       {params.updated && <p className="auth-message" role="status">Статус обновлён. Действие записано в журнал.</p>}
       {params.error && <p className="admin-warning" role="alert">Не удалось выполнить действие. Проверьте права доступа и применённые миграции.</p>}
       {error ? <div className="intake-closed"><strong>Очередь пока недоступна.</strong><p>Примените миграции Supabase по порядку, включая миграцию редакционной очереди.</p></div> :
-        !submissions?.length ? <p className="demo-note">Очередь пуста. Новые обращения не принимаются, пока не завершены проверки безопасности.</p> :
+        !submissionsWithConsents.length ? <p className="demo-note">Очередь пуста. Новые обращения не принимаются, пока не завершены проверки безопасности.</p> :
         <div className="admin-queue">
           <p className="eyebrow">ПОСЛЕДНИЕ ОБРАЩЕНИЯ · ДО 100</p>
-          {submissions.map((item) => <article className="admin-item" key={item.id}>
+          {submissionsWithConsents.map((item) => <article className="admin-item" key={item.id}>
             <div className="admin-item-head"><div><p className="eyebrow">{item.category.replaceAll("_"," ").toUpperCase()}</p><h2>{item.title}</h2><p className="admin-meta">{new Date(item.created_at).toLocaleString("ru-RU")} · {labels[item.status] ?? item.status}</p></div></div>
             <p className="admin-consent">{item.submission_consents?.some((consent: { consent_type: string; granted: boolean }) => consent.consent_type === "text_publication" && consent.granted) ? "Есть отдельное согласие на рассмотрение публикации." : "Нет согласия на публикацию — одобрение заблокировано."}</p>
             <div className="admin-story">{item.body}</div>
