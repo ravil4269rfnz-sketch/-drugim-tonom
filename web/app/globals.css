@@ -145,3 +145,13 @@ footer { padding: 35px 7vw; display: flex; align-items: center; justify-content:
 .admin-audit article p { margin: 4px 0; }
 .admin-audit article strong { color: var(--text); font-weight: 500; }
 .admin-audit article span { color: #82796b; }
+
+
+/* Safety center */
+.safety-layout { max-width: 1080px; margin: 0 auto; }
+.safety-panel { margin: 0 0 35px; }
+.safety-panel h2 { font-size: clamp(27px,4vw,40px); font-weight: 300; }
+.safety-panel > p:not(.eyebrow) { color: var(--muted); line-height: 1.8; font-size: 13px; }
+.blocked-list article { display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); padding:14px 0; }
+.blocked-list article span { color:var(--muted); font-size:11px; overflow-wrap:anywhere; }
+@media(max-width:600px){.blocked-list article{align-items:flex-start;flex-direction:column}}
