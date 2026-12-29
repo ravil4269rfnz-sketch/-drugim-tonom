@@ -12,6 +12,7 @@ on:
           - preview
   push:
     paths:
+      - "mobile/app/**"
       - "mobile/app.json"
       - "mobile/package.json"
       - "mobile/package-lock.json"
