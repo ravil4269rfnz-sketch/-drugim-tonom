@@ -83,6 +83,12 @@ begin
   if char_length(btrim(coalesce(p_details,''))) < 10 or char_length(p_details) > 4000 then raise exception 'Report details must be between 10 and 4000 characters'; end if;
   if char_length(coalesce(p_subject_reference,'')) > 300 then raise exception 'Reference is too long'; end if;
 
+  -- Serialize report submissions per member to enforce a simple abuse limit.
+  perform pg_advisory_xact_lock(hashtextextended(v_reporter::text, 0));
+  if (select count(*) from public.user_reports r where r.reporter_id = v_reporter and r.created_at > now() - interval '1 hour') >= 5 then
+    raise exception 'Report rate limit reached';
+  end if;
+
   insert into public.user_reports(reporter_id,subject_type,subject_reference,reason,details)
   values (v_reporter,p_subject_type,nullif(btrim(p_subject_reference),''),p_reason,btrim(p_details))
   returning id into v_report_id;
