@@ -8,7 +8,7 @@ Apply these migrations in order in the Supabase SQL editor or through a reviewed
 4. `202612290004_lock_down_direct_submission_writes.sql` — removes direct client writes.
 5. `202612290005_editorial_queue_and_audit.sql` — editorial queue, trusted roles and audit trail.
 6. `202612290006_author_withdrawal.sql` — author-only withdrawal and audit trail.
-7. `202612290007_safety_reports_and_blocks.sql` — private safety reports, account blocks, editor status workflow and audit trail.
+7. `202612290007_safety_reports_and_blocks.sql` — private safety reports, account blocks, editor status workflow and audit trail.\n8. `202612290008_in_app_notifications.sql` — private notification inbox, read/unread controls, automatic updates for submissions and reports, and separate public-facing editorial replies.
 
 Do not apply to production until privacy, retention and moderation procedures have been reviewed. Public story reads and anonymous submissions are intentionally absent.
 
@@ -33,6 +33,6 @@ Authors can withdraw their own submission. This stops further editorial review b
 - Editors review reports at `/admin/reports`; status transitions are made through a role-checked RPC and recorded in an audit table.
 - Do not promise an emergency response SLA. The platform is not an emergency service.
 
-## Launch checklist
+## Notifications\n\n- Members see private in-app notifications at `/notifications`; the profile shows the unread count.\n- New story submissions and safety reports receive an automatic receipt notification. Status changes and author withdrawals also generate notifications.\n- Editors can add an optional user-facing message separately from the internal audit note.\n- Approved editorial status explicitly does not mean the story has been published.\n- This version does not send email, SMS, or push notifications. Those require separate provider setup, consent and delivery controls.\n\n## Launch checklist
 
 Before enabling public features, define the legal operator and contact details, retention/deletion schedule, complaint escalation and appeal process, account-block semantics across every interaction surface, moderation staffing and incident response. Have the privacy and safety documents reviewed for Kazakhstan and each target jurisdiction.
