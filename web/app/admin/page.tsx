@@ -51,7 +51,7 @@ export default async function AdminPage({
 
   return <PageFrame>
     <section className="page-hero"><p className="eyebrow">NEW ADMIN · ЗАКРЫТЫЙ ДОСТУП</p><h1>Редакционная<br /><em>панель.</em></h1><p>Закрытая очередь обращений. Решения фиксируются в журнале. Одобрение редакцией само по себе не публикует историю.</p></section>
-    <section className="inner-section admin-section">
+    <section className="inner-section admin-section"><p><a className="primary" href="/admin/reports">ОТКРЫТЬ ОЧЕРЕДЬ ЖАЛОБ ↗</a></p>
       {params.updated && <p className="auth-message" role="status">Статус обновлён. Действие записано в журнал.</p>}
       {params.error && <p className="admin-warning" role="alert">Не удалось выполнить действие. Проверьте права доступа и применённые миграции.</p>}
       {error ? <div className="intake-closed"><strong>Очередь пока недоступна.</strong><p>Примените миграции Supabase по порядку, включая миграцию редакционной очереди.</p></div> :
