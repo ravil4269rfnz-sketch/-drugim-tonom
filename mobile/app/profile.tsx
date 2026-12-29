@@ -8,6 +8,7 @@ export default function Profile() {
  const [loading,setLoading] = useState(true);
  useEffect(() => {
   let active = true;
+  if (!supabase) { setLoading(false); return; }
   supabase.auth.getUser().then(({data}) => {
    if (active) { setEmail(data.user?.email ?? null); setLoading(false); }
   }).catch(() => { if (active) setLoading(false); });
@@ -16,7 +17,7 @@ export default function Profile() {
   });
   return () => { active = false; listener.subscription.unsubscribe(); };
  }, []);
- async function logout() { await supabase.auth.signOut(); setEmail(null); }
+ async function logout() { if (!supabase) return; await supabase.auth.signOut(); setEmail(null); }
  return <ScrollView style={s.page} contentContainerStyle={s.body}>
   <TouchableOpacity onPress={() => router.back()}><Text style={s.back}>← НАЗАД</Text></TouchableOpacity>
   <Text style={s.kicker}>NEW PROFILE</Text><Text style={s.title}>Твоё пространство.</Text>
