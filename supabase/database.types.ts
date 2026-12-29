@@ -374,6 +374,15 @@ export type Database = {
             }
             Returns: undefined
           }
+      editor_update_report_status_with_message: {
+        Args: {
+          p_new_status: string
+          p_note?: string
+          p_report_id: string
+          p_reporter_message?: string
+        }
+        Returns: undefined
+      }
       editor_update_submission_status:
         | {
             Args: {
@@ -392,6 +401,15 @@ export type Database = {
             }
             Returns: undefined
           }
+      editor_update_submission_status_with_message: {
+        Args: {
+          p_author_message?: string
+          p_new_status: string
+          p_note?: string
+          p_submission_id: string
+        }
+        Returns: undefined
+      }
       is_editor_or_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       mark_all_notifications_read: {
         Args: Record<PropertyKey, never>
