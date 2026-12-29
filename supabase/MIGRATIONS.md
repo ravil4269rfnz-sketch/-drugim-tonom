@@ -17,6 +17,10 @@ Apply these migrations in order in the Supabase SQL editor or through a reviewed
 
 Do not apply to production until privacy, retention and moderation procedures have been reviewed. Public story reads and anonymous submissions are intentionally absent.
 
+## Security advisory interpretation
+
+The Supabase security linter reports the remaining authenticated-callable `SECURITY DEFINER` RPCs as warnings. These are intentional application entry points for authenticated actions (withdrawal, safety reports/blocks, notification reads, private submission, and editorial updates). Each function validates the signed-in user or trusted editor/admin role, and direct table writes remain revoked. Do not remove these grants without replacing the corresponding application flows. Obsolete overloaded editorial RPC grants were revoked in migration 012.
+
 ## Intake switch
 
 Story intake remains off. Do not enable it until counsel has approved the privacy notice and consent wording, the real policy version has replaced the draft marker, and moderation has been tested.
