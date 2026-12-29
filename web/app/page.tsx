@@ -41,8 +41,8 @@ export default function Home() {
         <p className="eyebrow">NEW VOICE</p>
         <h2>Есть слова,<br /><em>которые ждут.</em></h2>
         <p>Ты можешь поделиться своей историей. Отправка обращений будет открыта после запуска защищённой системы приёма и модерации.</p>
-        <a className="primary" href="mailto:hello@drugim-tonom.example">СВЯЗАТЬСЯ С КОМАНДОЙ <span>↗</span></a>
-        <small>Демонстрационный адрес — заменим на официальный до публикации.</small>
+        <a className="primary" href="/voice">ПОДРОБНЕЕ О NEW VOICE <span>↗</span></a>
+        <small>Защищённая отправка историй будет открыта после настройки хранения и модерации.</small>
       </section>
 
       <footer className="site-footer"><a className="wordmark" href="/">ДРУГИМ <span>ТОНОМ</span></a><p>A NEW BEGINNING. A NEW VOICE.</p><div><a href="/privacy">Конфиденциальность</a><a href="/terms">Правила платформы</a></div><p>© {new Date().getFullYear()} ДРУГИМ ТОНОМ</p></footer>
