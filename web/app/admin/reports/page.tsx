@@ -22,12 +22,14 @@ export default async function AdminReportsPage({searchParams}:{searchParams:Prom
 
   const {data:reports,error}=await supabase.from("user_reports").select("id,reporter_id,subject_type,subject_reference,reason,details,status,created_at").order("created_at",{ascending:false}).limit(100);
   const {data:audit}=await supabase.from("user_report_audit").select("id,report_id,old_status,new_status,note,created_at").order("created_at",{ascending:false}).limit(100);
+  const reportRows = (reports ?? []) as unknown as Array<{id:string;reporter_id:string;subject_type:string;subject_reference:string|null;reason:string;details:string;status:string;created_at:string}>;
+  const auditRows = (audit ?? []) as unknown as Array<{id:string;report_id:string;old_status:string;new_status:string;note:string|null;created_at:string}>;
   return <PageFrame>
     <section className="page-hero"><p className="eyebrow">NEW ADMIN · SAFETY</p><h1>Очередь<br/><em>жалоб.</em></h1><p>Материалы доступны только уполномоченной редакции. Каждое изменение статуса фиксируется в журнале.</p></section>
     <section className="inner-section admin-section">
       {params.updated&&<p className="auth-message" role="status">Статус жалобы обновлён.</p>}
       {params.error&&<p className="admin-warning" role="alert">Не удалось выполнить действие. Проверьте миграцию и права доступа.</p>}
-      {error?<p className="demo-note">Очередь жалоб недоступна. Примените миграцию безопасности.</p>:!reports?.length?<p className="demo-note">Новых жалоб нет.</p>:reports.map(report=><article className="admin-item" key={report.id}>
+      {error?<p className="demo-note">Очередь жалоб недоступна. Примените миграцию безопасности.</p>:!reportRows.length?<p className="demo-note">Новых жалоб нет.</p>:reportRows.map(report=><article className="admin-item" key={report.id}>
         <p className="eyebrow">{reasons[report.reason]??report.reason} · {statuses[report.status]??report.status}</p>
         <p className="admin-meta">{new Date(report.created_at).toLocaleString("ru-RU")} · {report.subject_type} · заявитель {report.reporter_id}</p>
         {report.subject_reference&&<p className="admin-meta">Объект: {report.subject_reference}</p>}
@@ -43,7 +45,7 @@ export default async function AdminReportsPage({searchParams}:{searchParams:Prom
           </div>
         </form>
       </article>)}
-      {!!audit?.length&&<div className="admin-audit"><p className="eyebrow">ЖУРНАЛ РАССМОТРЕНИЯ ЖАЛОБ</p>{audit.map(item=><article key={item.id}><p><strong>{statuses[item.old_status]??item.old_status}</strong> → <strong>{statuses[item.new_status]??item.new_status}</strong></p><span>{new Date(item.created_at).toLocaleString("ru-RU")}</span>{item.note&&<p>{item.note}</p>}</article>)}</div>}
+      {!!auditRows.length&&<div className="admin-audit"><p className="eyebrow">ЖУРНАЛ РАССМОТРЕНИЯ ЖАЛОБ</p>{auditRows.map(item=><article key={item.id}><p><strong>{statuses[item.old_status]??item.old_status}</strong> → <strong>{statuses[item.new_status]??item.new_status}</strong></p><span>{new Date(item.created_at).toLocaleString("ru-RU")}</span>{item.note&&<p>{item.note}</p>}</article>)}</div>}
     </section>
   </PageFrame>;
 }
