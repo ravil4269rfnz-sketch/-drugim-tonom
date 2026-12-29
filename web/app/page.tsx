@@ -9,7 +9,7 @@ export default function Home() {
     <main>
       <header className="topbar">
         <a className="wordmark" href="/">ДРУГИМ <span>ТОНОМ</span></a>
-        <nav><a href="/stories">Истории</a><a href="/media">Медиа</a><a href="/about">О проекте</a><a className="nav-cta" href="/voice">Рассказать историю ↗</a></nav>
+        <nav><a href="/stories">Истории</a><a href="/media">Медиа</a><a href="/about">О проекте</a><a href="/login">Войти</a><a className="nav-cta" href="/voice">Рассказать историю ↗</a></nav>
       </header>
 
       <section className="hero">
