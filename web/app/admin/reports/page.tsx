@@ -34,7 +34,7 @@ export default async function AdminReportsPage({searchParams}:{searchParams:Prom
         <div className="admin-story">{report.details}</div>
         <form action={updateReportStatus} className="admin-actions">
           <input type="hidden" name="report_id" value={report.id}/>
-          <label>Заметка для журнала<input name="note" maxLength={1000}/></label>
+          <label>Внутренняя заметка для журнала<input name="note" maxLength={1000}/></label>\n          <label>Сообщение заявителю (необязательно)<input name="reporter_message" maxLength={2000} placeholder="Ответ по результатам проверки"/></label>
           <div className="admin-buttons">
             {report.status!=="reviewing"&&<button name="new_status" value="reviewing">Взять в работу</button>}
             {report.status!=="resolved"&&<button name="new_status" value="resolved">Решена</button>}
