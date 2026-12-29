@@ -39,7 +39,13 @@ export default async function AdminPage({
 
   const { data: submissions, error } = await context.supabase
     .from("submissions")
-    .select("id,title,category,body,status,created_at,author_id")
+    .select("id,title,category,body,status,created_at,author_id,submission_consents(consent_type,granted)")
+    .order("created_at", { ascending: false })
+    .limit(100);
+
+  const { data: auditEntries } = await context.supabase
+    .from("submission_status_audit")
+    .select("id,submission_id,old_status,new_status,note,created_at")
     .order("created_at", { ascending: false })
     .limit(100);
 
@@ -54,19 +60,23 @@ export default async function AdminPage({
           <p className="eyebrow">ПОСЛЕДНИЕ ОБРАЩЕНИЯ · ДО 100</p>
           {submissions.map((item) => <article className="admin-item" key={item.id}>
             <div className="admin-item-head"><div><p className="eyebrow">{item.category.replaceAll("_"," ").toUpperCase()}</p><h2>{item.title}</h2><p className="admin-meta">{new Date(item.created_at).toLocaleString("ru-RU")} · {labels[item.status] ?? item.status}</p></div></div>
+            <p className="admin-consent">{item.submission_consents?.some((consent: { consent_type: string; granted: boolean }) => consent.consent_type === "text_publication" && consent.granted) ? "Есть отдельное согласие на рассмотрение публикации." : "Нет согласия на публикацию — одобрение заблокировано."}</p>
             <div className="admin-story">{item.body}</div>
             {item.status !== "withdrawn" && <form action={updateEditorialStatus} className="admin-actions">
               <input type="hidden" name="submission_id" value={item.id} />
               <label>Внутренняя заметка (необязательно)<input name="note" maxLength={1000} placeholder="Комментарий для журнала действий" /></label>
               <div className="admin-buttons">
                 {item.status !== "reviewing" && <button name="new_status" value="reviewing">Взять в работу</button>}
-                {item.status !== "approved" && <button name="new_status" value="approved">Одобрить редакцией</button>}
+                {item.status !== "approved" && <button name="new_status" value="approved" disabled={!item.submission_consents?.some((consent: { consent_type: string; granted: boolean }) => consent.consent_type === "text_publication" && consent.granted)}>Одобрить редакцией</button>}
                 {item.status !== "rejected" && <button name="new_status" value="rejected">Отклонить</button>}
               </div>
             </form>}
           </article>)}
         </div>
       }
+      {!!auditEntries?.length && <div className="admin-audit"><p className="eyebrow">ЖУРНАЛ ДЕЙСТВИЙ · ПОСЛЕДНИЕ 100</p>
+        {auditEntries.map((entry) => <article key={entry.id}><p><strong>{labels[entry.old_status] ?? entry.old_status}</strong> → <strong>{labels[entry.new_status] ?? entry.new_status}</strong></p><span>{new Date(entry.created_at).toLocaleString("ru-RU")}</span>{entry.note && <p>{entry.note}</p>}</article>)}
+      </div>}
     </section>
   </PageFrame>;
 }
