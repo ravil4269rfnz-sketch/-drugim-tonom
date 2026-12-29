@@ -102,6 +102,7 @@ jobs:
           check = Image.open(path)
           assert check.size == (1024, 1024) and check.format == "PNG"
           print("App icon PNG verified:", check.size, len(data), "bytes")
+          PY
       - name: Build APK
         id: eas-build
         shell: bash
