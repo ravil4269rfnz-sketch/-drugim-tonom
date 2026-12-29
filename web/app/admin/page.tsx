@@ -6,6 +6,17 @@ import { updateEditorialStatus } from "./actions";
 
 export const metadata: Metadata = { title: "Редакционная панель — Другим тоном" };
 
+type SubmissionRecord = {
+  id: string;
+  title: string;
+  category: string;
+  body: string;
+  status: string;
+  created_at: string;
+  author_id: string;
+};
+type ConsentRecord = { submission_id: string; consent_type: string; granted: boolean };
+
 const labels: Record<string, string> = {
   pending: "Ожидает рассмотрения",
   reviewing: "На рассмотрении",
@@ -47,9 +58,11 @@ export default async function AdminPage({
       .from("submission_consents")
       .select("submission_id,consent_type,granted")
   ]);
-  const submissionsWithConsents = (submissions ?? []).map((item) => ({
+  const submissionRows = (submissions ?? []) as unknown as SubmissionRecord[];
+  const consentRows = (consentRecords ?? []) as unknown as ConsentRecord[];
+  const submissionsWithConsents = submissionRows.map((item) => ({
     ...item,
-    submission_consents: (consentRecords ?? []).filter((consent) => consent.submission_id === item.id)
+    submission_consents: consentRows.filter((consent) => consent.submission_id === item.id)
   }));
 
   const { data: auditEntries } = await context.supabase
