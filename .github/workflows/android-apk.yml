@@ -71,4 +71,52 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - name: Build APK
-        run: npx eas-cli@latest build --platform android --profile "$BUILD_PROFILE" --clear-cache --non-interactive
+        id: eas-build
+        shell: bash
+        run: |
+          set +e
+          npx eas-cli@latest build --platform android --profile "$BUILD_PROFILE" --clear-cache --verbose-logs --non-interactive 2>&1 | tee eas-build.log
+          build_status=${PIPESTATUS[0]}
+          build_id=$(grep -Eo 'builds/[0-9a-f-]{36}' eas-build.log | tail -1 | cut -d/ -f2)
+          echo "build_id=$build_id" >> "$GITHUB_OUTPUT"
+          exit "$build_status"
+      - name: Retrieve detailed Expo build logs
+        if: failure() && steps.eas-build.outputs.build_id != ''
+        env:
+          EAS_BUILD_ID: ${{ steps.eas-build.outputs.build_id }}
+        run: |
+          node <<'NODE'
+          const buildId = process.env.EAS_BUILD_ID;
+          const token = process.env.EXPO_TOKEN;
+          const query = {
+            query: 'query BuildById($buildId: ID!) { builds { byId(buildId: $buildId) { id status error { message errorCode buildPhase } logFiles } } }',
+            variables: { buildId }
+          };
+          (async () => {
+            let response = await fetch('https://api.expo.dev/graphql', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', accept: 'application/json', 'expo-session': token },
+              body: JSON.stringify(query)
+            });
+            let data = await response.json();
+            if (!data.data?.builds?.byId) {
+              response = await fetch('https://api.expo.dev/graphql', {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', accept: 'application/json', authorization: 'Bearer ' + token },
+                body: JSON.stringify(query)
+              });
+              data = await response.json();
+            }
+            const build = data.data?.builds?.byId;
+            if (!build) {
+              console.log('Could not retrieve detailed logs:', JSON.stringify(data).slice(0, 5000));
+              process.exit(0);
+            }
+            console.log('EAS build summary:', JSON.stringify({id:build.id,status:build.status,error:build.error,logFiles:build.logFiles}));
+            for (const url of build.logFiles || []) {
+              const logResponse = await fetch(url);
+              console.log('--- EXPO LOG ' + url + ' (' + logResponse.status + ') ---');
+              console.log((await logResponse.text()).slice(-20000));
+            }
+          })().catch(error => { console.log('Log retrieval failed:', error.message); });
+          NODE
