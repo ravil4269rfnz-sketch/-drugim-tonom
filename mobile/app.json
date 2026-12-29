@@ -20,6 +20,12 @@
       "bundleIdentifier": "com.drugimtonom.app",
       "supportsTablet": true
     },
-    "owner": "pinguin7"
+    "owner": "pinguin7",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "48646215-ed8e-47a8-bf69-c35c38fa0934"
+      }
+    }
   }
 }
