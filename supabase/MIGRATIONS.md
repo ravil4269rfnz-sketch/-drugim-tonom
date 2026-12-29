@@ -27,7 +27,7 @@ Authors can withdraw their own submission. This stops further editorial review b
 ## Safety reports and blocks
 
 - Signed-in members can submit reports through `/safety`; reports are private to the reporter and trusted editors/admins.
-- Report submission uses a security-definer RPC with strict category and length validation. There is no direct client insert permission.
+- Report submission uses a security-definer RPC with strict category and length validation, plus a limit of five reports per member per hour. There is no direct client insert permission.
 - Members can block/unblock an account by its UUID. The UUID must be obtained through an official account/profile surface; do not guess or share account identifiers publicly.
 - The block list is private to the member. The current application has no direct messaging or public profiles, so blocking is groundwork for future interaction features and does not yet filter a public feed.
 - Editors review reports at `/admin/reports`; status transitions are made through a role-checked RPC and recorded in an audit table.
