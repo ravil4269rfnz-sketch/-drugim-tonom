@@ -24,3 +24,12 @@ eas build --platform android --profile preview
 ```
 
 Профиль preview настроен на APK. Для публикации в Google Play потребуется отдельная production-сборка и проверка требований магазина.
+
+
+## Supabase mobile configuration
+
+Create `mobile/.env` (never commit it) with:
+- `EXPO_PUBLIC_SUPABASE_URL`
+- `EXPO_PUBLIC_SUPABASE_ANON_KEY`
+
+Use the project's publishable/anon key only. Never put a service-role key in the mobile app. The mobile app stores the user's session using platform AsyncStorage; use a device lock and do not share the phone while signed in.
