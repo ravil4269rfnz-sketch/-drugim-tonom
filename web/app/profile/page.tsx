@@ -33,7 +33,9 @@ export default async function ProfilePage({
     .eq("author_id", user.id)
     .order("created_at", { ascending: false });
 
-  const { count: unreadNotifications } = await supabase.from("notifications").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).is("read_at", null);\n\n  const message = params.withdrawn
+  const { count: unreadNotifications } = await supabase.from("notifications").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).is("read_at", null);
+
+  const message = params.withdrawn
     ? "Обращение отозвано. Редакция больше не должна продолжать его рассмотрение."
     : params.error === "withdraw-failed"
       ? "Не удалось отозвать обращение. Возможно, оно уже отозвано или база ещё не обновлена."
