@@ -1,0 +1,55 @@
+name: Platform checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "mobile/**"
+      - ".github/workflows/platform-checks.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "mobile/**"
+      - ".github/workflows/platform-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  web-build:
+    name: Web production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Build Next.js
+        run: npm run build
+
+  mobile-typecheck:
+    name: Android/iOS TypeScript check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Type-check Expo app
+        run: npm run typecheck
